@@ -16,7 +16,7 @@ One Windows executable for ManimGL scenes. Keep writing Python.
 
 在自己的电脑上写完动画，换到教室或同事的电脑上，还得重新配置 Python、FFmpeg 和公式环境。这个项目把常用运行依赖装进 `manimgl.exe`。目标电脑上仍用熟悉的 `from manimlib import *` 和 `Scene`，录制视频用原有的 `-w` 参数。
 
-**[下载 Windows x64 测试版](https://github.com/lightinmirror/manimgl-standalone/releases/tag/v0.1.0-alpha.1)** · [manimgl.exe](https://github.com/lightinmirror/manimgl-standalone/releases/download/v0.1.0-alpha.1/manimgl.exe) · [examples.zip](https://github.com/lightinmirror/manimgl-standalone/releases/download/v0.1.0-alpha.1/examples.zip)
+**[下载 Windows x64 测试版](https://github.com/lightinmirror/manimgl-standalone/releases/tag/v0.1.0-alpha.2)** · [manimgl.exe](https://github.com/lightinmirror/manimgl-standalone/releases/download/v0.1.0-alpha.2/manimgl.exe) · [examples.zip](https://github.com/lightinmirror/manimgl-standalone/releases/download/v0.1.0-alpha.2/examples.zip)
 
 将示例解压到 EXE 旁边，直接跳到[渲染步骤](#在另一台电脑上渲染)。无需自行编译。运行机不需要另装 Python、ManimGL、FFmpeg 或完整 TeX 发行版。首次使用会在本机缓存依赖，单文件指分发形式。项目独立于 [3Blue1Brown 的 ManimGL](https://github.com/3b1b/manim)，不适用于 Manim Community 的 `from manim import *` 脚本。
 
@@ -42,6 +42,8 @@ python -B bootstrap.py
 
 `Orbit` 是场景类名，`-w` 写出视频，`-l` 选择低分辨率。查看终端末尾的输出路径。首页 GIF 来自这个场景。想试中文与分式，可以再复制 [demo.py](examples/demo.py)，运行 `.\manimgl.exe demo.py Demo -w -l`。
 
+alpha.2 修复了部分缩放字形误报缺失及退出时清理 TeX 硬链接的问题。可在解压示例后运行 `.\manimgl.exe tex_regression.py GlyphRegression -w -l` 验证。
+
 想改成自己的动画？把下面的代码保存为 `hello.py`，再运行 `.\manimgl.exe hello.py Hello -w -l`。
 
 ```python
@@ -59,7 +61,7 @@ class Hello(Scene):
 
 - 目标机需要 Windows x64、兼容的 OpenGL 驱动、可写的用户缓存和输出目录。脚本会执行 Python 代码，请只运行可信场景。
 - 用户提供的图片、字体、数据、额外 Python 包和未收录的 TeX 宏包不会自动打包。先在目标机试渲染。
-- 首次渲染按需释放组件到 `%LOCALAPPDATA%\ManimGL-<构建标识>`。本机默认测试累计约 312–369 MiB，另计视频和场景缓存。退出所有相关进程后可删除对应版本的目录，下次会重建。
+- 首次渲染按需释放组件到 `%LOCALAPPDATA%\ManimGL-<构建标识>`。alpha.1 本机默认测试累计约 312–369 MiB，alpha.2 首次使用完整 TeX 会额外缓存约 36.5 MiB 的资源包，另计视频和场景缓存。退出所有相关进程后可删除对应版本的目录，下次会重建。
 - 已验证常用无声视频导出。交互预览、音轨、跨机器及完全断网使用仍需更多测试。[了解测试范围](docs/results.md)
 
 ## 从 Portable 到 Standalone
