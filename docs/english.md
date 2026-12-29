@@ -16,4 +16,31 @@ Copy `out\manimgl.exe` and `examples\orbit.py` into the same writable directory,
 
 Use a compatible OpenGL driver. The executable unpacks native dependencies on demand into `%LOCALAPPDATA%\ManimGL-<build-id>`. Bring any external scene assets. Only run trusted scripts. Silent video export has been tested locally. Interactive mode, audio, arbitrary Python packages and fully offline operation on a clean machine remain unverified.
 
+## Move the runtime cache to another drive (optional)
+
+Open PowerShell in the folder containing `manimgl.exe` and `orbit.py`. Set a writable absolute path on the first line and substitute your scene command as needed.
+
+```powershell
+$cacheRoot = 'D:\ManimGL-Cache'
+New-Item -ItemType Directory -Path $cacheRoot -Force -ErrorAction Stop | Out-Null
+$previous = $env:LOCALAPPDATA
+try {
+    $env:LOCALAPPDATA = $cacheRoot
+    .\manimgl.exe orbit.py Orbit -w -l
+} finally {
+    $env:LOCALAPPDATA = $previous
+}
+```
+
+Dependencies are unpacked into `D:\ManimGL-Cache\ManimGL-<build-id>\`. A new location starts with a fresh cache. Existing files stay in the old location. Run this block each time or save it as a `.ps1` script to reuse the new location.
+
+The temporary `LOCALAPPDATA` value applies to programs started from this shell during the block and their children. The `finally` block restores the original value even on error.
+
+Videos still default to `videos` in the working directory. To set the text and formula cache separately, add the following to `custom_config.yml` in the working directory. If `directories` already exists, update only its `cache` entry.
+
+```yaml
+directories:
+  cache: 'D:\ManimGL-Cache\scene-cache'
+```
+
 The experimental static math host is separate from this renderer. [Dependency notes](third-party.md) · [MIT license for project code](../LICENSE)

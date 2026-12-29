@@ -57,6 +57,33 @@ class Hello(Scene):
         self.wait()
 ```
 
+## 把运行时缓存放到其他盘（可选）
+
+如果 C 盘空间有限，在 `manimgl.exe` 和 `orbit.py` 所在目录打开 PowerShell。把第一行改成你有写权限的绝对路径，最后的渲染命令可换成自己的场景。
+
+```powershell
+$cacheRoot = 'D:\ManimGL-Cache'
+New-Item -ItemType Directory -Path $cacheRoot -Force -ErrorAction Stop | Out-Null
+$previous = $env:LOCALAPPDATA
+try {
+    $env:LOCALAPPDATA = $cacheRoot
+    .\manimgl.exe orbit.py Orbit -w -l
+} finally {
+    $env:LOCALAPPDATA = $previous
+}
+```
+
+程序会在 `D:\ManimGL-Cache\ManimGL-<构建标识>\` 下按需释放依赖。首次使用新目录会重新生成缓存，原目录里的文件仍会保留。以后想复用新目录，每次都用这段命令，或把它保存为 `.ps1` 脚本。
+
+`LOCALAPPDATA` 会影响这段命令执行期间从当前 PowerShell 启动的程序及其子进程。`finally` 会在命令结束或报错后恢复原值，无需更改系统设置。
+
+**视频输出和场景缓存单独管理。** 视频默认仍写入当前目录的 `videos`。如需指定文字和公式的计算缓存，在运行目录的 `custom_config.yml` 中添加以下配置。如果已有 `directories`，只在其下添加或修改 `cache`。
+
+```yaml
+directories:
+  cache: 'D:\ManimGL-Cache\scene-cache'
+```
+
 ## 带走之前
 
 - 目标机需要 Windows x64、兼容的 OpenGL 驱动、可写的用户缓存和输出目录。脚本会执行 Python 代码，请只运行可信场景。
