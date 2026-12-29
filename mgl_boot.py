@@ -1,5 +1,5 @@
 """Embedded bootstrap. Keep source in the EXE, expose native files via package paths."""
-import sys, os, zipfile, shutil, time, marshal, _imp, atexit, functools
+import sys, os, zipfile, shutil, time, marshal, _imp, functools
 from pathlib import Path
 from importlib.machinery import SourceFileLoader, PathFinder, ModuleSpec
 from importlib.util import spec_from_file_location
@@ -49,27 +49,47 @@ def math_svg(expression):
     except (ImportError,KeyError,ValueError,RuntimeError,NotImplementedError) as exc:
         print('MathText fallback:',exc,file=sys.stderr)
         return None
+def defined_glyphs(svg, path_pattern):
+    """Accept scaled dvisvgm glyphs only if they resolve to an actual path."""
+    defined = set(path_pattern.findall(svg))
+    if '<use id=' not in svg:
+        return defined
+    from xml.etree import ElementTree
+    aliases = {}
+    for node in ElementTree.fromstring(svg).iter():
+        if node.tag.rsplit('}', 1)[-1] != 'use' or 'id' not in node.attrib:
+            continue
+        ref = node.get('{http://www.w3.org/1999/xlink}href', node.get('href', ''))
+        if ref.startswith('#'):
+            aliases.setdefault(ref[1:], []).append(node.get('id'))
+    pending = list(defined)
+    while pending:
+        for alias in aliases.get(pending.pop(), ()):
+            if alias not in defined:
+                defined.add(alias)
+                pending.append(alias)
+    return defined
+
+
 bundle_path=None
 def tex_bundle():
     global bundle_path
     if bundle_path is not None: return bundle_path
-    link=root/f'tex-{os.getpid()}-{time.time_ns()}.zip'
-    try:
-        if os.getenv('MGL_TEX_COPY')=='1': raise OSError('copy mode')
-        os.link(sys.executable,link)
-    except OSError:
-        link=root/'resources.zip'
-        if not link.exists():
-            tmp=link.with_suffix(f'.{os.getpid()}.part')
+    # A running Windows image may not allow deletion of *any* of its
+    # hard links. Publish a normal bundle once per build, never link the EXE.
+    link = root / 'resources.zip'
+    if not link.exists():
+        tmp = link.with_suffix(f'.{os.getpid()}.{time.time_ns()}.part')
+        try:
+            with zipfile.ZipFile(tmp, 'x', zipfile.ZIP_DEFLATED, compresslevel=1) as z:
+                for name in archive.read('bundle-list.txt').decode().splitlines():
+                    z.writestr(name, archive.read(name))
             try:
-                with zipfile.ZipFile(tmp,'w',zipfile.ZIP_DEFLATED,compresslevel=1) as z:
-                    for n in archive.read('bundle-list.txt').decode().splitlines():
-                        z.writestr(n,archive.read(n))
-                try: tmp.rename(link)
-                except FileExistsError: pass
-            finally: tmp.unlink(missing_ok=True)
-    else:
-        atexit.register(link.unlink,missing_ok=True)
+                tmp.rename(link)
+            except FileExistsError:
+                pass  # Another renderer published its complete ZIP first.
+        finally:
+            tmp.unlink(missing_ok=True)
     bundle_path=link.as_uri()
     return bundle_path
 

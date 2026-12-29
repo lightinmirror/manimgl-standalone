@@ -16,6 +16,8 @@ def replace(src,needle,value):
 
 def patch(key,data):
     if key=='modules/manimlib/utils/tex_file_writing.py':
+        data=replace(data, b'defined = set(_DEFINED_GLYPH_RE.findall(svg))',
+            b'defined = __import__("mgl_boot").defined_glyphs(svg, _DEFINED_GLYPH_RE)')
         return replace(data,b'_find_tectonic(), "--only-cached",',
             b'_find_tectonic(), "--only-cached", "--bundle", __import__("mgl_boot").tex_bundle(),')
     if key!='modules/manimlib/scene/scene_file_writer.py':return data
