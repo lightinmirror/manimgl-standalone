@@ -1,0 +1,15 @@
+/lab/
+/runtime/
+/out/
+/videos/
+/.cache/
+__pycache__/
+*.zip
+*.exe
+*.dll
+*.obj
+*.pyd
+*.log
+*.mp4
+*.pyc
+custom_config.yml

@@ -1,0 +1,61 @@
+{
+  "fast-AnimatingMethods": {
+    "seconds": 13.947,
+    "frames": 570,
+    "dependency_bytes": 112589476,
+    "files": 4453,
+    "scipy_loaded": false,
+    "rgb_sha256": "4059d8d2bfe2825c27451377f092ab09d9f37c5400d0ea05c23c233b440b4a69"
+  },
+  "fast-AnimatingMethods-warm": {
+    "seconds": 8.759,
+    "frames": 570,
+    "dependency_bytes": 112589476,
+    "files": 4453,
+    "scipy_loaded": false,
+    "rgb_sha256": "4059d8d2bfe2825c27451377f092ab09d9f37c5400d0ea05c23c233b440b4a69"
+  },
+  "fast-FormulaProbe": {
+    "seconds": 4.659,
+    "frames": 15,
+    "dependency_bytes": 112589476,
+    "files": 4453,
+    "scipy_loaded": false,
+    "rgb_sha256": "c5f798e5cb87cb31f5e327a069431d95c9b2ec44021d41d9a7aa55584cdf71c8"
+  },
+  "default-AnimatingMethods": {
+    "seconds": 18.102,
+    "frames": 570,
+    "dependency_bytes": 327614343,
+    "files": 5588,
+    "scipy_loaded": false,
+    "rgb_sha256": "a739854774b63c700a694527fc127fd29ef884b18981c92a9a7ea715c7e64a57",
+    "match": true
+  },
+  "default-Demo": {
+    "seconds": 14.439,
+    "frames": 108,
+    "dependency_bytes": 372763527,
+    "files": 5622,
+    "scipy_loaded": true,
+    "rgb_sha256": "53a4f55cdbc44ecea469fc6c7e625bfd7fabb29aa43d79d24b36539f7b0d89da",
+    "match": true
+  },
+  "default-OpeningManimExample": {
+    "seconds": 21.847,
+    "frames": 660,
+    "dependency_bytes": 372763527,
+    "files": 5622,
+    "scipy_loaded": true,
+    "rgb_sha256": "235ec41e684b75d1eacd20677742a74166159dd0331c4776aad55025da41ac3c",
+    "match": true
+  },
+  "default-RotationProbe": {
+    "seconds": 6.03,
+    "frames": 12,
+    "dependency_bytes": 387171719,
+    "files": 5646,
+    "scipy_loaded": true,
+    "rgb_sha256": "7b836849807ef319ce42084527bd3937f0a1342141fe6b380ad9a1cf59830742"
+  }
+}

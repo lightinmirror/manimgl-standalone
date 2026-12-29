@@ -1,0 +1,135 @@
+{
+  "bytes": 22648315,
+  "extension_modules": [
+    "numpy._core._multiarray_umath",
+    "numpy.fft._pocketfft_umath",
+    "numpy.linalg._umath_linalg",
+    "numpy.linalg.lapack_lite",
+    "numpy.random._bounded_integers",
+    "numpy.random._common",
+    "numpy.random._generator",
+    "numpy.random._mt19937",
+    "numpy.random._pcg64",
+    "numpy.random._philox",
+    "numpy.random._sfc64",
+    "numpy.random.bit_generator",
+    "numpy.random.mtrand",
+    "scipy.spatial.transform._rigid_transform_cy",
+    "scipy.spatial.transform._rotation_cy"
+  ],
+  "errors": {
+    "random": {
+      "count": 96,
+      "max_abs": 0.0
+    },
+    "cross": {
+      "count": 96,
+      "max_abs": 0.0
+    },
+    "length": {
+      "count": 1,
+      "max_abs": 0.0
+    },
+    "quaternion": {
+      "count": 4,
+      "max_abs": 1.1102230246251565E-16
+    },
+    "rotation": {
+      "count": 27,
+      "max_abs": 2.220446049250313E-16
+    },
+    "rotation_3d": {
+      "count": 183,
+      "max_abs": 6.661338147750939E-16
+    },
+    "slerp": {
+      "count": 549,
+      "max_abs": 5.551115123125783E-16
+    },
+    "rigid": {
+      "count": 9,
+      "max_abs": 3.3306690738754696E-16
+    },
+    "bezier": {
+      "count": 183,
+      "max_abs": 0.0
+    },
+    "partial": {
+      "count": 732,
+      "max_abs": 0.0
+    },
+    "quadratic": {
+      "count": 549,
+      "max_abs": 0.0
+    },
+    "arc": {
+      "count": 5856,
+      "max_abs": 7.771561172376096E-16
+    },
+    "half_turn": {
+      "count": 5856,
+      "max_abs": 8.881784197001252E-16
+    },
+    "linear": {
+      "count": 5856,
+      "max_abs": 0.0
+    },
+    "solve": {
+      "count": 24,
+      "max_abs": 1.3322676295501878E-15
+    },
+    "singular_values": {
+      "count": 24,
+      "max_abs": 5.329070518200751E-15
+    },
+    "fft": {
+      "count": 26,
+      "max_abs": 0.0
+    },
+    "float32": {
+      "count": 1024,
+      "max_abs": 9.5367431640625E-07
+    },
+    "complex": {
+      "count": 122,
+      "max_abs": 0.0
+    }
+  },
+  "startup_ms": {
+    "static": [
+      471.15,
+      468.34,
+      472.98,
+      469.53,
+      480.98,
+      483.02
+    ],
+    "wheel": [
+      694.2,
+      680.93,
+      678.4,
+      679.34,
+      674.05,
+      677.82
+    ]
+  },
+  "median_ms": {
+    "static": 472.065,
+    "wheel": 678.87
+  },
+  "microseconds": {
+    "static": {
+      "points": 76.28350000004502,
+      "dense": 7.317499998862331,
+      "arc": 53.28199999894423
+    },
+    "wheel": {
+      "points": 24.238999999397493,
+      "dense": 1.9640000004983449,
+      "arc": 39.011499998196086
+    }
+  },
+  "remaining": [
+    "math-static.exe"
+  ]
+}
