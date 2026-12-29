@@ -16,11 +16,13 @@ One Windows executable for ManimGL scenes. Keep writing Python.
 
 在自己的电脑上写完动画，换到教室或同事的电脑上，还得重新配置 Python、FFmpeg 和公式环境。这个项目把常用运行依赖装进 `manimgl.exe`。目标电脑上仍用熟悉的 `from manimlib import *` 和 `Scene`，录制视频用原有的 `-w` 参数。
 
-**目前公开的是构建源码。** 需要在构建机上生成一次 EXE。运行机不需要另装 Python、ManimGL、FFmpeg 或完整 TeX 发行版。首次使用会在本机缓存依赖，单文件指分发形式。项目独立于 [3Blue1Brown 的 ManimGL](https://github.com/3b1b/manim)，不适用于 Manim Community 的 `from manim import *` 脚本。
+**[下载 Windows x64 测试版](https://github.com/lightinmirror/manimgl-standalone/releases/tag/v0.1.0-alpha.1)** · [manimgl.exe](https://github.com/lightinmirror/manimgl-standalone/releases/download/v0.1.0-alpha.1/manimgl.exe) · [examples.zip](https://github.com/lightinmirror/manimgl-standalone/releases/download/v0.1.0-alpha.1/examples.zip)
+
+将示例解压到 EXE 旁边，直接跳到[渲染步骤](#在另一台电脑上渲染)。无需自行编译。运行机不需要另装 Python、ManimGL、FFmpeg 或完整 TeX 发行版。首次使用会在本机缓存依赖，单文件指分发形式。项目独立于 [3Blue1Brown 的 ManimGL](https://github.com/3b1b/manim)，不适用于 Manim Community 的 `from manim import *` 脚本。
 
 ## 构建一次
 
-在 Windows x64 上准备 Python 3.11+、Visual Studio 2022 Build Tools 的 C++ 桌面开发工具和 Windows SDK。建议用 x64 Native Tools 命令行，预留至少 3 GiB 空间。从干净目录开始。
+仅限希望从源码构建的开发者。在 Windows x64 上准备 Python 3.11+、Visual Studio 2022 Build Tools 的 C++ 桌面开发工具和 Windows SDK。建议用 x64 Native Tools 命令行，预留至少 3 GiB 空间。从干净目录开始。
 
 ```powershell
 git clone https://github.com/lightinmirror/manimgl-standalone.git
