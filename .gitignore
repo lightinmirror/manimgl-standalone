@@ -13,3 +13,4 @@ __pycache__/
 *.mp4
 *.pyc
 custom_config.yml
+/.venv-linux/

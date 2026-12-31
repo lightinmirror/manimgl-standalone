@@ -2,17 +2,29 @@
 
 # ManimGL Standalone
 
-**把数学动画带到另一台 Windows 电脑，只带上一个 EXE、你的脚本和素材。**
+**在 Windows 上用单个 EXE 制作数学动画，也可以在 Linux x86_64 上无窗口渲染。**
 
-One Windows executable for ManimGL scenes. Keep writing Python.
+ManimGL for Windows x64 and experimental headless Linux x86_64.
 
 ![Windows x64](https://img.shields.io/badge/Windows-x64-2563eb) ![ManimGL](https://img.shields.io/badge/ManimGL-1.7.2-116d60) ![Status](https://img.shields.io/badge/status-experimental-d97706)
 
 ![欧拉公式演示。圆上动点的纵坐标绘出一条正弦曲线。](assets/orbit.gif)
 
-[看动画源码](examples/orbit.py) · [构建 EXE](#构建一次) · [实现细节](docs/architecture.md) · [实测与限制](docs/results.md) · [English](docs/english.md)
+[Linux 使用说明](linux/README.md) · [更新记录](CHANGELOG.md) · [看动画源码](examples/orbit.py) · [构建 EXE](#构建一次) · [实现细节](docs/architecture.md) · [实测与限制](docs/results.md) · [English](docs/english.md)
 
 </div>
+
+## Linux x86_64 无窗口版（实验性）
+
+适用于没有桌面环境的渲染机。单个 ELF 文件内含 CPython 3.12 和 ManimGL 1.7.2。启动时按需从内存加载原生扩展，无需 FUSE 或整包解压。目标机仍需 EGL、Pango、FFmpeg 和公式工具链。
+
+按照 [Linux 构建说明](linux/README.md) 准备依赖并构建后，在仓库根目录运行以下命令。
+
+```sh
+./out/manimgl-x86_64 examples/orbit.py Orbit -w -l
+```
+
+## Windows x64
 
 在自己的电脑上写完动画，换到教室或同事的电脑上，还得重新配置 Python、FFmpeg 和公式环境。这个项目把常用运行依赖装进 `manimgl.exe`。目标电脑上仍用熟悉的 `from manimlib import *` 和 `Scene`，录制视频用原有的 `-w` 参数。
 
