@@ -1,0 +1,7 @@
+setuptools==80.9.0
+manimgl==1.7.2
+manimpango==0.7.1
+moderngl==5.13.0
+glcontext==3.3.0
+pyglet==2.1.19
+packaging>=23

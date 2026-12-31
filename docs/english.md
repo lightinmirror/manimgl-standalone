@@ -2,6 +2,21 @@
 
 [中文](../README.md) · [Orbit source](../examples/orbit.py)
 
+**Experimental Linux x86_64** · [Build instructions](../linux/README.md) · [Changes](../CHANGELOG.md)
+
+For headless rendering, use a shared CPython 3.12 build with headers, GCC, binutils and the Pango/Cairo development packages. Install dependencies in a clean virtual environment and run from the repository root.
+
+```sh
+python -m pip install -r linux/requirements.txt
+python linux/build.py
+./out/manimgl-x86_64 examples/orbit.py Orbit -w -l
+sh linux/test.sh
+```
+
+The ELF bundles Python and loads native extensions on demand through Linux memory files. It needs /proc, executable memfd support, compatible system libraries, Pango, EGL and FFmpeg. Formula rendering uses system XeLaTeX, dvisvgm, Noto Serif CJK SC and DejaVu Sans. No FUSE mount or runtime extraction directory is required. Scene output, temporary files and normal caches still use disk.
+
+## Windows x64
+
 Render ManimGL 1.7.2 scenes on Windows x64 without installing Python, FFmpeg or a TeX distribution on the render machine. This independent project targets `manimlib` scripts.
 
 **[Download the Windows x64 preview](https://github.com/lightinmirror/manimgl-standalone/releases/tag/v0.1.0-alpha.2)**. Download manimgl.exe and extract examples.zip beside it. Skip the build step to run the demo.
